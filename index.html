@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Moranguinho — Missões da Vida Real 🍓</title>
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f72585">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Moranguinho">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+/* ═══════ RESET ═══════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:   #fff8f0;
+  --pink:    #f72585;
+  --pink2:   #ff6b9d;
+  --pink3:   #ffb3d1;
+  --pink4:   #ffe0ee;
+  --pink5:   #fff0f6;
+  --red:     #c1121f;
+  --red2:    #e63946;
+  --green:   #2d6a4f;
+  --green2:  #52b788;
+  --green3:  #b7e4c7;
+  --green4:  #d8f3dc;
+  --yellow:  #ffb703;
+  --yellow2: #ffd166;
+  --purple:  #9b5de5;
+  --white:   #ffffff;
+  --text:    #3d1a24;
+  --text2:   #7a3545;
+  --text3:   #b56a7a;
+  --border:  #f0c0d0;
+  --shadow:  rgba(247,37,133,.15);
+
+  --font-title: 'Pacifico', cursive;
+  --font-fun:   'Fredoka One', cursive;
+  --font-body:  'Nunito', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --bottom-nav: 64px;
+}
+
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Polka dot background */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image: radial-gradient(circle, var(--pink3) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  opacity:.18;
+  pointer-events:none;
+  z-index:0;
+}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--pink4)}
+::-webkit-scrollbar-thumb{background:var(--pink2);border-radius:2px}
+
+/* ═══════ LAYOUT ═══════ */
+#root{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding-bottom:var(--bottom-nav)}
+
+/* ═══════ HEADER ═══════ */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(135deg, var(--pink) 0%, var(--red2) 100%);
+  padding:0 14px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:0 3px 16px var(--shadow);
+}
+
+/* Strawberry pattern overlay on header */
+.header::after{
+  content:'🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓🍓';
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  font-size:18px;letter-spacing:8px;opacity:.08;
+  pointer-events:none;overflow:hidden;display:flex;align-items:center;
+}
+
+.logo{
+  font-family:var(--font-title);
+  font-size:17px;
+  color:var(--white);
+  text-shadow:2px 2px 0 var(--red), 0 0 20px rgba(255,255,255,.3);
+  white-space:nowrap;
+  position:relative;z-index:1;
+}
+
+.header-right{display:flex;align-items:center;gap:6px;flex-shrink:0;position:relative;z-index:1}
+
+.hchip{
+  font-family:var(--font-fun);font-size:12px;
+  padding:4px 10px;border-radius:20px;border:2px solid;
+  white-space:nowrap;font-weight:400;
+}
+.hchip-xp{color:var(--white);border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.2)}
+.hchip-coins{color:var(--yellow);border-color:rgba(255,183,3,.5);background:rgba(255,183,3,.15)}
+
+.header-rank{
+  font-family:var(--font-fun);font-size:11px;
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.2);
+  color:var(--white);font-weight:400;
+  flex-shrink:0;
+}
+
+#sync-dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5;flex-shrink:0;transition:all .4s}
+
+/* ═══════ BOTTOM NAV ═══════ */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--white);
+  border-top:3px solid var(--pink3);
+  display:flex;height:var(--bottom-nav);
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -4px 20px var(--shadow);
+}
+.bnav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;border:none;background:none;color:var(--text3);cursor:pointer;
+  font-family:var(--font-body);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  transition:all .2s;padding:0;position:relative;
+}
+.bnav-btn.active{color:var(--pink)}
+.bnav-btn.active .bnav-icon{transform:scale(1.15)}
+.bnav-btn .bnav-icon{font-size:20px;line-height:1;transition:transform .2s}
+.bnav-badge{
+  position:absolute;top:6px;right:calc(50% - 20px);
+  background:var(--red2);color:#fff;border-radius:50%;
+  width:14px;height:14px;font-size:8px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--white);
+}
+
+/* Desktop top nav */
+@media(min-width:700px){
+  #root{padding-bottom:0}
+  .bottom-nav{display:none}
+  .top-nav{display:flex}
+}
+.top-nav{
+  display:none;gap:0;
+  background:var(--white);
+  border-bottom:3px solid var(--pink3);
+  overflow-x:auto;padding:0 16px;
+}
+.top-nav::-webkit-scrollbar{height:0}
+.tnav-btn{
+  font-family:var(--font-fun);font-size:13px;
+  color:var(--text3);background:none;border:none;
+  border-bottom:3px solid transparent;margin-bottom:-3px;
+  padding:12px 16px;cursor:pointer;white-space:nowrap;transition:all .2s;
+  position:relative;
+}
+.tnav-btn:hover{color:var(--pink2)}
+.tnav-btn.active{color:var(--pink);border-bottom-color:var(--pink)}
+.tbadge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:15px;height:15px;background:var(--red2);color:#fff;
+  border-radius:50%;font-size:8px;font-weight:800;margin-left:4px;vertical-align:middle;
+}
+
+/* ═══════ CONTENT ═══════ */
+.content{flex:1;padding:14px;max-width:860px;width:100%;margin:0 auto}
+@media(min-width:600px){.content{padding:20px}}
+
+/* ═══════ CARDS BASE ═══════ */
+.card{
+  background:var(--white);
+  border:2px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 4px 16px var(--shadow);
+}
+
+/* ═══════ PROFILE HERO ═══════ */
+.profile-hero{
+  background:linear-gradient(145deg, #fff0f6 0%, #ffe8f3 60%, #fff8e0 100%);
+  border:2px solid var(--pink3);
+  border-radius:var(--radius);
+  padding:18px;margin-bottom:14px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 20px var(--shadow);
+}
+
+/* Decorative strawberries */
+.profile-hero::before{
+  content:'🍓';
+  position:absolute;right:-8px;top:-8px;
+  font-size:80px;opacity:.07;
+  transform:rotate(20deg);
+  pointer-events:none;
+}
+.profile-hero::after{
+  content:'🌸';
+  position:absolute;left:-10px;bottom:-10px;
+  font-size:70px;opacity:.08;
+  transform:rotate(-15deg);
+  pointer-events:none;
+}
+
+.profile-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+
+.avatar-wrap{position:relative;flex-shrink:0}
+.avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg, var(--pink4), var(--pink3));
+  border:3px solid var(--pink2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;cursor:pointer;transition:all .3s;
+  box-shadow:0 4px 12px var(--shadow);
+}
+.avatar:hover{transform:scale(1.08) rotate(5deg);border-color:var(--pink)}
+.avatar-rank{
+  position:absolute;bottom:-2px;right:-2px;
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-fun);font-size:9px;
+  border:2.5px solid var(--white);z-index:2;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);
+}
+
+.profile-meta{flex:1;min-width:0}
+.profile-name{
+  font-family:var(--font-title);font-size:20px;
+  color:var(--pink);margin-bottom:3px;cursor:pointer;
+  text-shadow:1px 1px 0 rgba(247,37,133,.2);
+  line-height:1.2;
+}
+.profile-name:hover{color:var(--red)}
+.profile-title{
+  font-family:var(--font-fun);font-size:13px;
+  margin-bottom:10px;font-weight:400;
+}
+.profile-stats{display:flex;gap:16px;flex-wrap:wrap}
+.pstat-val{font-family:var(--font-fun);font-size:18px;display:block}
+.pstat-label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-top:1px;font-weight:700}
+
+/* XP Bar */
+.xp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.xp-label{font-size:11px;font-weight:700;color:var(--text2)}
+.xp-pct{font-family:var(--font-fun);font-size:12px;color:var(--pink);font-weight:400}
+.xp-track{height:14px;background:var(--pink4);border-radius:20px;overflow:hidden;border:2px solid var(--pink3);position:relative}
+.xp-fill{
+  height:100%;border-radius:20px;
+  background:linear-gradient(90deg, var(--pink2), var(--pink), var(--red2));
+  transition:width .8s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.xp-fill::after{
+  content:'🍓';
+  position:absolute;right:-8px;top:50%;transform:translateY(-50%);
+  font-size:14px;animation:strawBounce .8s ease infinite alternate;
+}
+@keyframes strawBounce{from{transform:translateY(-50%) scale(.9)}to{transform:translateY(-50%) scale(1.1)}}
+.xp-sub{font-size:10px;color:var(--text3);margin-top:4px;text-align:right;font-weight:600}
+
+/* Ranks scroll */
+.ranks-scroll{overflow-x:auto;padding-bottom:4px;margin-top:14px}
+.ranks-scroll::-webkit-scrollbar{height:3px}
+.ranks-row{display:flex;gap:6px;min-width:max-content}
+.rank-pip{
+  text-align:center;padding:6px 8px 5px;border-radius:12px;
+  border:2px solid var(--border);background:var(--white);
+  opacity:.3;transition:all .3s;min-width:58px;cursor:default;
+}
+.rank-pip.unlocked{opacity:.65}
+.rank-pip.current{opacity:1;border-color:var(--pink);box-shadow:0 0 12px var(--shadow);background:var(--pink5)}
+.rank-pip-emoji{font-size:16px;display:block;margin-bottom:2px}
+.rank-pip-name{font-size:8px;color:var(--text3);font-weight:700;letter-spacing:.3px;line-height:1.2}
+
+/* ═══════ STATS GRID ═══════ */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+@media(min-width:500px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{
+  background:var(--white);border:2px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px var(--shadow)}
+.stat-card-icon{font-size:20px;margin-bottom:4px;display:block}
+.stat-card-val{font-family:var(--font-fun);font-size:20px;display:block;margin-bottom:1px;font-weight:400}
+.stat-card-label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);font-weight:700}
+
+/* ═══════ SECTION HEAD ═══════ */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.section-title{font-family:var(--font-fun);font-size:16px;color:var(--text);font-weight:400}
+
+/* ═══════ BUTTONS ═══════ */
+.btn{
+  font-family:var(--font-body);font-size:12px;font-weight:800;
+  letter-spacing:.5px;border:2px solid;border-radius:20px;
+  padding:7px 16px;cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  text-transform:uppercase;
+}
+.btn-primary{background:var(--pink);border-color:var(--pink);color:var(--white);box-shadow:0 3px 10px var(--shadow)}
+.btn-primary:hover{background:var(--red2);border-color:var(--red2);transform:translateY(-1px)}
+.btn-ghost{background:var(--white);border-color:var(--border);color:var(--text2)}
+.btn-ghost:hover{border-color:var(--pink2);color:var(--pink)}
+.btn-green{background:var(--green2);border-color:var(--green2);color:var(--white)}
+.btn-green:hover{background:var(--green);border-color:var(--green)}
+.btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--text)}
+.btn-yellow:hover{background:var(--yellow2)}
+.btn-sm{padding:5px 12px;font-size:10px}
+.btn-icon{
+  width:28px;height:28px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;font-size:14px;background:var(--white);
+  border:2px solid var(--border);color:var(--text3);cursor:pointer;
+  transition:all .2s;flex-shrink:0;
+}
+.btn-icon:hover{border-color:var(--red2);color:var(--red2);background:var(--pink5)}
+
+/* ═══════ MISSION CARDS ═══════ */
+.mission-card{
+  background:var(--white);border:2px solid var(--border);
+  border-radius:var(--radius);padding:13px 13px 13px 16px;
+  margin-bottom:8px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;transition:all .2s;user-select:none;position:relative;overflow:hidden;
+  box-shadow:0 2px 8px rgba(247,37,133,.06);
+}
+.mission-card:hover{border-color:var(--pink2);transform:translateX(3px);box-shadow:0 4px 14px var(--shadow)}
+.mission-card.done{opacity:.45}
+.mission-card.done .mission-title{text-decoration:line-through}
+.mission-check{
+  width:22px;height:22px;border-radius:50%;border:2.5px solid var(--pink3);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;
+  transition:all .25s;background:var(--white);
+}
+.mission-card.done .mission-check{background:var(--pink);border-color:var(--pink);color:var(--white)}
+.mission-info{flex:1;min-width:0}
+.mission-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.3}
+.mission-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.diff-chip{font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:10px}
+.reward-chip{font-family:var(--font-fun);font-size:11px;padding:2px 7px;border-radius:10px;font-weight:400}
+.type-chip{font-size:9px;color:var(--text3);border:1.5px solid var(--border);padding:2px 6px;border-radius:8px;font-weight:700}
+
+/* ═══════ HABITS ═══════ */
+.habit-cols{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:520px){.habit-cols{grid-template-columns:1fr 1fr}}
+.habit-col-title{font-family:var(--font-fun);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:6px;font-weight:400}
+.habit-card{
+  background:var(--white);border:2px solid var(--border);
+  border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:6px;
+  display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .2s;
+  box-shadow:0 2px 6px rgba(247,37,133,.05);
+}
+.habit-card:hover{border-color:var(--pink2);transform:translateX(2px)}
+.habit-card.checked-good{background:var(--green4);border-color:var(--green2)}
+.habit-card.checked-bad{background:var(--pink5);border-color:var(--pink3)}
+.habit-toggle{
+  width:18px;height:18px;border-radius:5px;border:2.5px solid var(--pink3);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .2s;
+}
+.checked-good .habit-toggle{background:var(--green2);border-color:var(--green2);color:var(--white)}
+.checked-bad  .habit-toggle{background:var(--pink);border-color:var(--pink);color:var(--white)}
+.habit-name{flex:1;font-size:13px;font-weight:700;color:var(--text)}
+.habit-xp{font-family:var(--font-fun);font-size:12px;font-weight:400;white-space:nowrap}
+
+/* ═══════ SHOP ═══════ */
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:500px){.shop-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.shop-grid{grid-template-columns:repeat(4,1fr)}}
+.shop-card{
+  background:var(--white);border:2px solid var(--border);
+  border-radius:var(--radius);padding:16px 10px;text-align:center;
+  transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px;
+  box-shadow:0 2px 10px rgba(247,37,133,.06);
+}
+.shop-card:hover{border-color:var(--pink2);transform:translateY(-3px);box-shadow:0 8px 20px var(--shadow)}
+.shop-card.cant-afford{opacity:.35}
+.shop-icon{font-size:28px;line-height:1}
+.shop-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.2}
+.shop-cost{font-family:var(--font-fun);font-size:14px;color:var(--yellow);font-weight:400}
+.shop-cat{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);font-weight:700}
+
+/* ═══════ RANKS TABLE ═══════ */
+.ranks-table{width:100%;border-collapse:collapse}
+.ranks-table th,.ranks-table td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--pink4);font-size:12px}
+.ranks-table th{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-weight:800;background:var(--pink5)}
+.ranks-table tr:hover td{background:var(--pink5)}
+.rank-row-current td{background:rgba(247,37,133,.07)!important}
+.rank-id-cell{font-family:var(--font-fun);font-size:14px;font-weight:400}
+.rank-xp-cell{font-family:var(--font-fun);font-size:11px;color:var(--text3)}
+
+/* ═══════ MODAL ═══════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(61,26,36,.6);
+  backdrop-filter:blur(4px);z-index:200;
+  display:flex;align-items:flex-end;justify-content:center;padding:0;
+  animation:fadeIn .15s ease;
+}
+@media(min-width:520px){.modal-overlay{align-items:center;padding:16px}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--cream);border:2px solid var(--pink3);
+  border-radius:var(--radius) var(--radius) 0 0;
+  padding:22px;width:100%;max-width:420px;max-height:92vh;overflow-y:auto;
+  animation:slideUp .22s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 -8px 32px var(--shadow);
+}
+@media(min-width:520px){.modal{border-radius:var(--radius)}}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-title{font-family:var(--font-title);font-size:18px;color:var(--pink);margin-bottom:18px;text-shadow:1px 1px 0 rgba(247,37,133,.2)}
+.form-group{margin-bottom:12px}
+.form-label{display:block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:var(--white);border:2px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text);
+  font-family:var(--font-body);font-size:15px;font-weight:600;
+  padding:9px 12px;outline:none;transition:border-color .2s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--pink)}
+.form-textarea{min-height:55px;resize:vertical}
+.diff-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.diff-pick-btn{
+  padding:8px 4px;border-radius:10px;border:2px solid var(--border);
+  background:var(--white);font-family:var(--font-body);font-size:10px;
+  font-weight:800;text-align:center;cursor:pointer;transition:all .2s;line-height:1.3;
+}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+
+/* ═══════ TOAST ═══════ */
+#toast-container{
+  position:fixed;bottom:calc(var(--bottom-nav) + 10px);left:50%;transform:translateX(-50%);
+  z-index:999;display:flex;flex-direction:column-reverse;gap:7px;pointer-events:none;
+}
+@media(min-width:700px){#toast-container{bottom:20px}}
+.toast{
+  font-family:var(--font-body);font-size:13px;font-weight:800;
+  padding:10px 18px;border-radius:20px;border:2px solid;
+  white-space:nowrap;animation:toastIn .3s ease forwards;pointer-events:none;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(-8px) scale(.95)}}
+.toast-xp   {background:var(--white);border-color:var(--pink2);color:var(--pink)}
+.toast-coins{background:var(--white);border-color:var(--yellow);color:var(--text)}
+.toast-bad  {background:var(--white);border-color:var(--red2);color:var(--red)}
+.toast-rank {background:var(--pink);border-color:var(--red);color:var(--white);font-size:15px}
+.toast-ok   {background:var(--white);border-color:var(--green2);color:var(--green)}
+
+/* ═══════ RANK UP FLASH ═══════ */
+#rankup-flash{position:fixed;inset:0;z-index:500;pointer-events:none;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#rankup-flash.show{display:flex;animation:rankFlash 2.2s ease forwards}
+@keyframes rankFlash{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.rankup-bg{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(247,37,133,.2) 0%,transparent 65%)}
+/* Falling strawberries */
+.rankup-bg::before{
+  content:'🍓 🌸 🍓 🌸 🍓 🌸 🍓 🌸';
+  position:absolute;top:10%;left:0;right:0;
+  font-size:24px;letter-spacing:20px;opacity:.6;
+  animation:fallDown 2s ease forwards;
+}
+@keyframes fallDown{from{transform:translateY(-40px);opacity:0}to{transform:translateY(0);opacity:.6}}
+.rankup-emoji{font-size:clamp(40px,12vw,80px);position:relative;z-index:1;animation:rankPop .4s cubic-bezier(.4,0,.2,1) .15s both}
+.rankup-text{font-family:var(--font-title);font-size:clamp(22px,7vw,46px);color:var(--pink);text-shadow:2px 2px 0 var(--red),0 0 30px rgba(247,37,133,.4);position:relative;z-index:1;animation:rankPop .4s cubic-bezier(.4,0,.2,1) .25s both;text-align:center;padding:0 16px}
+.rankup-sub{font-family:var(--font-fun);font-size:14px;color:var(--text2);position:relative;z-index:1;font-weight:400}
+@keyframes rankPop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+
+/* ═══════ MISC ═══════ */
+.empty-state{text-align:center;padding:36px 16px;color:var(--text3);font-size:14px;font-weight:600}
+.empty-state strong{display:block;font-size:26px;margin-bottom:5px;opacity:.3}
+.gap-top{margin-top:14px}.gap-top-sm{margin-top:7px}
+.divider{height:2px;background:linear-gradient(90deg,transparent,var(--pink3),transparent);margin:14px 0}
+.section-note{font-size:12px;color:var(--text3);margin-top:4px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+<div id="toast-container"></div>
+<div id="rankup-flash">
+  <div class="rankup-bg"></div>
+  <div class="rankup-emoji" id="rankup-emoji">🍓</div>
+  <div class="rankup-text"  id="rankup-text"></div>
+  <div class="rankup-sub"   id="rankup-sub"></div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ══════════ FIREBASE ══════════ */
+firebase.initializeApp({
+  apiKey:"AIzaSyDyehAVMT_Gn8mORGKbQchRyk6RV-FU4CQ",
+  authDomain:"sistema-ricardo.firebaseapp.com",
+  projectId:"sistema-ricardo",
+  storageBucket:"sistema-ricardo.firebasestorage.app",
+  messagingSenderId:"21383814498",
+  appId:"1:21383814498:web:a1ffa932383c0cb00a603b"
+});
+const db = firebase.firestore();
+const DOC_REF = db.collection('usuarios').doc('moranguinho');
+
+let _remoteSaving = false;
+let _saveTimer = null;
+function saveRemote(data){
+  clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(async()=>{
+    try{_remoteSaving=true;await DOC_REF.set(data,{merge:false});_remoteSaving=false;showSyncDot('ok')}
+    catch(e){_remoteSaving=false;showSyncDot('err')}
+  },800);
+}
+function startSync(){
+  showSyncDot('connecting');
+  DOC_REF.onSnapshot(snap=>{
+    if(_remoteSaving||!snap.exists)return;
+    const remote=snap.data();if(!remote)return;
+    const tab=state.tab;
+    state={...defaultState(),...remote,tab,modal:null};
+    localStorage.setItem(KEY,JSON.stringify({...state,modal:null}));
+    render();showSyncDot('ok');
+  },()=>showSyncDot('err'));
+}
+function showSyncDot(s){
+  const dot=document.getElementById('sync-dot');if(!dot)return;
+  const m={connecting:'#ffb703',ok:'#52b788',err:'#e63946',offline:'#b56a7a'};
+  dot.style.background=m[s]||m.offline;
+  dot.style.boxShadow=`0 0 6px ${m[s]||m.offline}`;
+  dot.style.opacity='1';
+}
+
+/* ══════════ RANKS — 50 níveis temáticos 🍓 ══════════ */
+const RANKS = [
+  // Tier 🌱 Sementinha (iniciante)
+  {id:'S1', tier:'🌱', name:'Sementinha',      emoji:'🌱', color:'#8bc34a', xpMin:0,           xpNext:1000},
+  {id:'S2', tier:'🌱', name:'Brotinho',         emoji:'🌿', color:'#7cb342', xpMin:1000,        xpNext:5000},
+  {id:'S3', tier:'🌱', name:'Muda Corajosa',    emoji:'🪴', color:'#66bb6a', xpMin:5000,        xpNext:15000},
+  {id:'S4', tier:'🌱', name:'Folhinha Verde',   emoji:'🍀', color:'#4caf50', xpMin:15000,       xpNext:40000},
+  {id:'S5', tier:'🌱', name:'Raizinha Forte',   emoji:'🌾', color:'#43a047', xpMin:40000,       xpNext:100000},
+  {id:'S6', tier:'🌱', name:'Jardineira',       emoji:'🌻', color:'#388e3c', xpMin:100000,      xpNext:250000},
+  {id:'S7', tier:'🌱', name:'Botão Florido',    emoji:'🌺', color:'#2e7d32', xpMin:250000,      xpNext:600000},
+  {id:'S8', tier:'🌱', name:'Flor do Campo',    emoji:'🌼', color:'#1b5e20', xpMin:600000,      xpNext:1500000},
+  {id:'S9', tier:'🌱', name:'Pétala Dourada',   emoji:'🌸', color:'#558b2f', xpMin:1500000,     xpNext:4000000},
+  {id:'S10',tier:'🌱', name:'Jardim em Flor',   emoji:'💐', color:'#33691e', xpMin:4000000,     xpNext:10000000},
+
+  // Tier 🍓 Moranguinho
+  {id:'M1', tier:'🍓', name:'Moranguinha',      emoji:'🍓', color:'#f48fb1', xpMin:10000000,    xpNext:25000000},
+  {id:'M2', tier:'🍓', name:'Moranguinho',      emoji:'🍓', color:'#f06292', xpMin:25000000,    xpNext:60000000},
+  {id:'M3', tier:'🍓', name:'Amiguinha Doce',   emoji:'🫐', color:'#ec407a', xpMin:60000000,    xpNext:140000000},
+  {id:'M4', tier:'🍓', name:'Exploradora',      emoji:'🧭', color:'#e91e63', xpMin:140000000,   xpNext:320000000},
+  {id:'M5', tier:'🍓', name:'Aventureira',      emoji:'🎒', color:'#d81b60', xpMin:320000000,   xpNext:750000000},
+  {id:'M6', tier:'🍓', name:'Coletora de Doces',emoji:'🍬', color:'#c2185b', xpMin:750000000,   xpNext:1800000000},
+  {id:'M7', tier:'🍓', name:'Guardiã do Pomar', emoji:'🌳', color:'#ad1457', xpMin:1800000000,  xpNext:4200000000},
+  {id:'M8', tier:'🍓', name:'Confeiteira Mestre',emoji:'🧁', color:'#880e4f', xpMin:4200000000, xpNext:10000000000},
+  {id:'M9', tier:'🍓', name:'Chef das Guloseimas',emoji:'🎂',color:'#f8bbd0', xpMin:10000000000,xpNext:24000000000},
+  {id:'M10',tier:'🍓', name:'Rainha dos Doces', emoji:'👑', color:'#f48fb1', xpMin:24000000000, xpNext:60000000000},
+
+  // Tier 🦋 Amiguinhas (personagens)
+  {id:'A1', tier:'🦋', name:'Laranjinha',       emoji:'🍊', color:'#ff9800', xpMin:60000000000, xpNext:140000000000},
+  {id:'A2', tier:'🦋', name:'Uva Graciosa',     emoji:'🍇', color:'#9c27b0', xpMin:140000000000,xpNext:330000000000},
+  {id:'A3', tier:'🦋', name:'Limonete',         emoji:'🍋', color:'#ffeb3b', xpMin:330000000000,xpNext:800000000000},
+  {id:'A4', tier:'🦋', name:'Cerejinha',        emoji:'🍒', color:'#e53935', xpMin:800000000000,xpNext:2000000000000},
+  {id:'A5', tier:'🦋', name:'Pêssego Querida',  emoji:'🍑', color:'#ff7043', xpMin:2000000000000,xpNext:5000000000000},
+  {id:'A6', tier:'🦋', name:'Amora Encantada',  emoji:'🫐', color:'#7b1fa2', xpMin:5000000000000,xpNext:12000000000000},
+  {id:'A7', tier:'🦋', name:'Meloa Radiante',   emoji:'🍈', color:'#66bb6a', xpMin:12000000000000,xpNext:30000000000000},
+  {id:'A8', tier:'🦋', name:'Pitanga Bravinha', emoji:'🍎', color:'#c62828', xpMin:30000000000000,xpNext:75000000000000},
+  {id:'A9', tier:'🦋', name:'Framboesa Real',   emoji:'🫐', color:'#e91e63', xpMin:75000000000000,xpNext:190000000000000},
+  {id:'A10',tier:'🦋', name:'Guardiã do Bosque',emoji:'🦋', color:'#673ab7', xpMin:190000000000000,xpNext:500000000000000},
+
+  // Tier 🏰 Castelo das Frutas
+  {id:'C1', tier:'🏰', name:'Dama do Castelo',  emoji:'🏰', color:'#ff6b9d', xpMin:500000000000000,    xpNext:1200000000000000},
+  {id:'C2', tier:'🏰', name:'Cavaleira das Flores',emoji:'⚔️',color:'#f06292',xpMin:1200000000000000,  xpNext:3000000000000000},
+  {id:'C3', tier:'🏰', name:'Guardiã Encantada',emoji:'🛡️', color:'#e91e63', xpMin:3000000000000000,   xpNext:8000000000000000},
+  {id:'C4', tier:'🏰', name:'Feiticeira Doce',  emoji:'🪄', color:'#d81b60', xpMin:8000000000000000,   xpNext:20000000000000000},
+  {id:'C5', tier:'🏰', name:'Princesa do Pomar',emoji:'👸', color:'#c2185b', xpMin:20000000000000000,  xpNext:50000000000000000},
+  {id:'C6', tier:'🏰', name:'Duquesa Frutal',   emoji:'🌹', color:'#ad1457', xpMin:50000000000000000,  xpNext:130000000000000000},
+  {id:'C7', tier:'🏰', name:'Arquiduquesa',     emoji:'💎', color:'#880e4f', xpMin:130000000000000000, xpNext:340000000000000000},
+  {id:'C8', tier:'🏰', name:'Soberana das Flores',emoji:'👑',color:'#f48fb1',xpMin:340000000000000000, xpNext:900000000000000000},
+  {id:'C9', tier:'🏰', name:'Imperatriz Doce',  emoji:'🌟', color:'#ff80ab', xpMin:900000000000000000, xpNext:2400000000000000000},
+  {id:'C10',tier:'🏰', name:'Rainha do Castelo',emoji:'🏯', color:'#ff4081', xpMin:2400000000000000000,xpNext:6500000000000000000},
+
+  // Tier 👑 Lenda (supremo)
+  {id:'L1', tier:'👑', name:'Lenda Frutal',     emoji:'✨', color:'#ffd54f', xpMin:6.5e18,  xpNext:1.8e19},
+  {id:'L2', tier:'👑', name:'Mito da Moranga',  emoji:'💫', color:'#ffca28', xpMin:1.8e19,  xpNext:5e19},
+  {id:'L3', tier:'👑', name:'Divina das Frutas',emoji:'🌟', color:'#ffb300', xpMin:5e19,    xpNext:1.4e20},
+  {id:'L4', tier:'👑', name:'Eterna Moranguinha',emoji:'🍓',color:'#ff8f00', xpMin:1.4e20,  xpNext:4e20},
+  {id:'L5', tier:'👑', name:'A Moranguinha Original',emoji:'👑',color:'#e65100',xpMin:4e20, xpNext:null},
+];
+
+const DIFFS = [
+  {id:'easy',   label:'Fácil',   xp:615,  coins:59,  color:'#52b788',bg:'rgba(82,183,136,.12)',border:'rgba(82,183,136,.4)' },
+  {id:'normal', label:'Normal',  xp:2715, coins:255, color:'#f06292',bg:'rgba(240,98,146,.12)', border:'rgba(240,98,146,.4)' },
+  {id:'hard',   label:'Difícil', xp:9715, coins:850, color:'#9c27b0',bg:'rgba(156,39,176,.12)', border:'rgba(156,39,176,.4)' },
+  {id:'extreme',label:'Extrema', xp:34000,coins:2250,color:'#ff9800',bg:'rgba(255,152,0,.12)',  border:'rgba(255,152,0,.4)'  },
+  {id:'absurd', label:'Absurda', xp:68000,coins:5500,color:'#f44336',bg:'rgba(244,67,54,.12)',  border:'rgba(244,67,54,.4)'  },
+];
+
+const TYPES=['Diária','Semanal','Única'];
+const CATS=['Saúde','Estudo','Tarefas','Bem-estar','Outro'];
+const SCATS=['Guloseima','Passeio','Compras','Descanso'];
+
+/* ══════════ STATE ══════════ */
+const KEY='moranguinho-v1';
+
+function defaultState(){
+  return{
+    tab:'profile',
+    player:{name:'Moranguinha',xp:0,coins:0},
+    missions:[
+      {id:uid(),title:'Beber 2L de água',diff:'easy',type:'Diária',done:false,notes:''},
+      {id:uid(),title:'Fazer exercício por 30 min',diff:'normal',type:'Diária',done:false,notes:''},
+      {id:uid(),title:'Organizar o quarto',diff:'hard',type:'Semanal',done:false,notes:''},
+    ],
+    habits:{
+      good:[
+        {id:uid(),name:'Cuidar das plantas',xp:150,cat:'Bem-estar',checked:false},
+        {id:uid(),name:'Leitura',           xp:120,cat:'Estudo',   checked:false},
+        {id:uid(),name:'Meditação',         xp:100,cat:'Bem-estar',checked:false},
+        {id:uid(),name:'Dormir bem',        xp:130,cat:'Saúde',    checked:false},
+      ],
+      bad:[
+        {id:uid(),name:'Procrastinar',      xp:150,cat:'Tarefas',  checked:false},
+        {id:uid(),name:'Celular demais',    xp:100,cat:'Bem-estar', checked:false},
+        {id:uid(),name:'Pular exercício',   xp:180,cat:'Saúde',    checked:false},
+      ]
+    },
+    shop:[
+      {id:uid(),name:'Sorvete',       icon:'🍦',cost:200, cat:'Guloseima'},
+      {id:uid(),name:'Sair pra café', icon:'☕',cost:400, cat:'Passeio'  },
+      {id:uid(),name:'Comprar livro', icon:'📚',cost:500, cat:'Compras'  },
+      {id:uid(),name:'Manicure',      icon:'💅',cost:600, cat:'Bem-estar'},
+      {id:uid(),name:'Dia de cinema', icon:'🎬',cost:800, cat:'Passeio'  },
+      {id:uid(),name:'Dia de folga',  icon:'🛋️',cost:2000,cat:'Descanso' },
+    ],
+    history:[],
+    modal:null,
+  };
+}
+
+let state=load();
+
+// Abre direto em uma aba pelo hash da URL: #missions, #habits, #shop, #ranks
+const HASH_TABS = ['profile','missions','habits','shop','ranks'];
+const initialHash = location.hash.replace('#','');
+if (HASH_TABS.includes(initialHash)) state.tab = initialHash;
+
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#','');
+  if (HASH_TABS.includes(h) && state.tab !== h) {
+    state.tab = h;
+    render();
+  }
+});
+
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r);const d=defaultState();return{...d,...s,player:{...d.player,...s.player},modal:null};}}catch(e){}
+  return defaultState();
+}
+function save(){const d={...state,modal:null};localStorage.setItem(KEY,JSON.stringify(d));saveRemote(d)}
+function setState(patch,skipSave=false){state={...state,...patch};if(!skipSave)save();render()}
+
+/* ══════════ HELPERS ══════════ */
+function uid(){return Math.random().toString(36).slice(2,10)}
+function getRank(xp){let r=RANKS[0];for(const rk of RANKS){if(xp>=rk.xpMin)r=rk;}return r}
+function getXpProgress(xp){const r=getRank(xp);if(!r.xpNext)return 100;return Math.min(100,Math.round(((xp-r.xpMin)/(r.xpNext-r.xpMin))*100))}
+function getDiff(id){return DIFFS.find(d=>d.id===id)||DIFFS[0]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmtDate(ts){if(!ts)return'';const d=new Date(ts);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+function fmtXP(n){
+  if(n>=1e18)return(n/1e18).toFixed(1)+'Qi';if(n>=1e15)return(n/1e15).toFixed(1)+'Qa';
+  if(n>=1e12)return(n/1e12).toFixed(1)+'T';if(n>=1e9)return(n/1e9).toFixed(1)+'B';
+  if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';
+  return String(Math.round(n));
+}
+
+/* ══════════ TOAST ══════════ */
+function toast(msg,type='xp',dur=2500){
+  const el=document.createElement('div');el.className=`toast toast-${type}`;el.textContent=msg;
+  document.getElementById('toast-container').prepend(el);
+  setTimeout(()=>{el.style.animation='toastOut .3s ease forwards';setTimeout(()=>el.remove(),300)},dur);
+}
+
+/* ══════════ RANK UP ══════════ */
+function checkRankUp(o,n){if(getRank(n).id!==getRank(o).id)triggerRankUp(getRank(n))}
+function triggerRankUp(rank){
+  const f=document.getElementById('rankup-flash');
+  document.getElementById('rankup-emoji').textContent=rank.emoji;
+  document.getElementById('rankup-text').textContent=`Rank ${rank.id} desbloqueado!`;
+  document.getElementById('rankup-text').style.color=rank.color;
+  document.getElementById('rankup-sub').textContent=rank.name;
+  f.classList.add('show');
+  toast(`🍓 RANK UP! ${rank.emoji} ${rank.name}`,'rank',4000);
+  setTimeout(()=>f.classList.remove('show'),2200);
+}
+
+/* ══════════ ACTIONS ══════════ */
+function gainXP(amount,label,icon='🍓'){
+  const old=state.player.xp;const nw=Math.max(0,old+amount);
+  state.player={...state.player,xp:nw};
+  logHistory({icon,desc:label,xp:amount,ts:Date.now()});
+  checkRankUp(old,nw);save();
+  if(amount>0)toast(`+${fmtXP(amount)} XP — ${label}`,'xp');
+  else toast(`${fmtXP(amount)} XP — ${label}`,'bad');
+}
+function gainCoins(amount,label){
+  state.player={...state.player,coins:Math.max(0,state.player.coins+amount)};save();
+  if(amount>0)toast(`+${amount} 🍬 — ${label}`,'coins');
+}
+function logHistory(entry){state.history=[entry,...state.history].slice(0,120);save()}
+
+function toggleMission(id){
+  state.missions=state.missions.map(m=>{
+    if(m.id!==id)return m;
+    const d=getDiff(m.diff);
+    if(!m.done){gainXP(d.xp,m.title,'🍓');gainCoins(d.coins,m.title);return{...m,done:true}}
+    gainXP(-d.xp,`(desfeito) ${m.title}`,'↩️');gainCoins(-d.coins,m.title);return{...m,done:false};
+  });setState({missions:state.missions});
+}
+function deleteMission(id){setState({missions:state.missions.filter(m=>m.id!==id)});toast('Missão removida 🌸','ok')}
+
+function toggleHabit(type,id){
+  const habits={...state.habits};
+  habits[type]=habits[type].map(h=>{
+    if(h.id!==id)return h;
+    const xpVal=type==='good'?h.xp:-h.xp;
+    if(!h.checked){gainXP(xpVal,h.name,type==='good'?'🌸':'🙈');if(type==='good')gainCoins(Math.floor(h.xp/10),h.name);return{...h,checked:true}}
+    gainXP(-xpVal,`(desfeito) ${h.name}`,'↩️');if(type==='good')gainCoins(-Math.floor(h.xp/10),h.name);return{...h,checked:false};
+  });setState({habits});
+}
+function deleteHabit(type,id){const h={...state.habits};h[type]=h[type].filter(x=>x.id!==id);setState({habits:h})}
+
+function buyItem(id){
+  const item=state.shop.find(i=>i.id===id);
+  if(!item||state.player.coins<item.cost)return;
+  state.player={...state.player,coins:state.player.coins-item.cost};
+  logHistory({icon:item.icon,desc:`Resgatou: ${item.name}`,xp:0,ts:Date.now()});
+  save();render();toast(`${item.icon} "${item.name}" resgatado! 🎉`,'ok',3000);
+}
+function deleteShopItem(id){setState({shop:state.shop.filter(i=>i.id!==id)})}
+
+function resetDay(){
+  state.missions=state.missions.map(m=>m.type==='Diária'?{...m,done:false}:m);
+  state.habits={good:state.habits.good.map(h=>({...h,checked:false})),bad:state.habits.bad.map(h=>({...h,checked:false}))};
+  setState({missions:state.missions,habits:state.habits});
+  toast('Novo dia, novas aventuras! 🍓','ok');
+}
+
+/* ══════════ MODAL ══════════ */
+function openModal(type,payload={}){state.modal={type,...payload};renderModal()}
+function closeModal(){state.modal=null;const a=document.getElementById('modal-area');if(a)a.innerHTML=''}
+
+/* ══════════ RENDER ══════════ */
+function render(){
+  const root=document.getElementById('root');if(!root)return;
+  root.innerHTML=`
+    ${renderHeader()}
+    <nav class="top-nav">${renderNavBtns('tnav-btn')}</nav>
+    <div class="content">${renderTab()}</div>
+    <div id="modal-area"></div>
+    <nav class="bottom-nav">${renderNavBtns('bnav-btn')}</nav>
+  `;
+  attachListeners();renderModal();
+  if(state.tab==='profile')requestAnimationFrame(()=>setTimeout(()=>{const b=document.getElementById('xp-bar');if(b)b.style.width=getXpProgress(state.player.xp)+'%'},60));
+}
+
+function renderHeader(){
+  const rank=getRank(state.player.xp);
+  return`<header class="header">
+    <div class="logo">🍓 Moranguinho</div>
+    <div class="header-right">
+      <span class="hchip hchip-xp">${fmtXP(state.player.xp)} XP</span>
+      <span class="hchip hchip-coins">${state.player.coins.toLocaleString('pt-BR')} 🍬</span>
+      <div class="header-rank" title="${rank.name}">${rank.emoji}</div>
+      <div id="sync-dot" title="Sincronizando..." style="width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);flex-shrink:0;transition:all .4s"></div>
+    </div>
+  </header>`;
+}
+
+const NAV=[
+  {id:'profile', icon:'🍓', label:'Perfil'},
+  {id:'missions',icon:'⭐', label:'Missões'},
+  {id:'habits',  icon:'🌸', label:'Hábitos'},
+  {id:'shop',    icon:'🍬', label:'Loja'},
+  {id:'ranks',   icon:'👑', label:'Ranks'},
+];
+
+function renderNavBtns(cls){
+  const p=state.missions.filter(m=>!m.done).length;
+  return NAV.map(t=>{
+    if(cls==='bnav-btn'){
+      const b=t.id==='missions'&&p?`<span class="bnav-badge">${p}</span>`:'';
+      return`<button class="${cls} ${state.tab===t.id?'active':''}" data-tab="${t.id}">${b}<span class="bnav-icon">${t.icon}</span>${esc(t.label)}</button>`;
+    }
+    const b=t.id==='missions'&&p?`<span class="tbadge">${p}</span>`:'';
+    return`<button class="${cls} ${state.tab===t.id?'active':''}" data-tab="${t.id}">${t.icon} ${esc(t.label)}${b}</button>`;
+  }).join('');
+}
+
+function renderTab(){
+  switch(state.tab){
+    case'profile': return tProfile();
+    case'missions':return tMissions();
+    case'habits':  return tHabits();
+    case'shop':    return tShop();
+    case'ranks':   return tRanks();
+  }return'';
+}
+
+/* ── Profile ── */
+function tProfile(){
+  const{xp,coins,name}=state.player;
+  const rank=getRank(xp);
+  const prog=getXpProgress(xp);
+  const nextRank=RANKS[RANKS.indexOf(rank)+1];
+  const mDone=state.missions.filter(m=>m.done).length;
+  const hDone=state.habits.good.filter(h=>h.checked).length;
+  const todayXp=state.missions.filter(m=>m.done).reduce((a,m)=>a+getDiff(m.diff).xp,0)
+               +state.habits.good.filter(h=>h.checked).reduce((a,h)=>a+h.xp,0)
+               -state.habits.bad.filter(h=>h.checked).reduce((a,h)=>a+h.xp,0);
+
+  const rankIdx=RANKS.indexOf(rank);
+  const visRanks=RANKS.slice(Math.max(0,rankIdx-1),Math.min(RANKS.length,rankIdx+9));
+
+  return`
+  <div class="profile-hero">
+    <div class="profile-top">
+      <div class="avatar-wrap">
+        <div class="avatar" data-action="editName" title="Clique para editar">
+          ${rank.emoji}
+        </div>
+        <div class="avatar-rank" style="background:${rank.color};color:#fff">${rank.tier}</div>
+      </div>
+      <div class="profile-meta">
+        <div class="profile-name" data-action="editName">${esc(name)}</div>
+        <div class="profile-title" style="color:${rank.color}">${rank.emoji} ${esc(rank.name)} · ${rank.id}</div>
+        <div class="profile-stats">
+          <div><span class="pstat-val" style="color:var(--pink)">${fmtXP(xp)}</span><div class="pstat-label">XP Total</div></div>
+          <div><span class="pstat-val" style="color:var(--yellow)">${coins.toLocaleString('pt-BR')}</span><div class="pstat-label">Docinhos 🍬</div></div>
+          <div><span class="pstat-val" style="color:var(--green2)">${mDone+hDone}</span><div class="pstat-label">Hoje</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xp-header">
+      <span class="xp-label">✨ Próximo: ${nextRank?nextRank.emoji+' '+nextRank.name:'🏆 Rank Máximo!'}</span>
+      <span class="xp-pct">${prog}%</span>
+    </div>
+    <div class="xp-track"><div class="xp-fill" id="xp-bar" style="width:0%"></div></div>
+    <div class="xp-sub">${nextRank?fmtXP(nextRank.xpMin-xp)+' XP restantes 🍓':'Você é a Moranguinha Original! 👑'}</div>
+
+    <div class="ranks-scroll">
+      <div class="ranks-row">
+        ${visRanks.map(r=>{
+          const u=xp>=r.xpMin,cur=rank.id===r.id;
+          return`<div class="rank-pip ${cur?'current':u?'unlocked':''}" style="${cur?'border-color:'+r.color+';box-shadow:0 0 12px '+r.color+'40':''}">
+            <span class="rank-pip-emoji">${r.emoji}</span>
+            <div class="rank-pip-name" style="${cur?'color:'+r.color:''}">${r.name.split(' ')[0]}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-card-icon">⭐</span>
+      <span class="stat-card-val" style="color:var(--pink)">${mDone}/${state.missions.length}</span>
+      <div class="stat-card-label">Missões hoje</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">🌸</span>
+      <span class="stat-card-val" style="color:var(--green2)">${hDone}/${state.habits.good.length}</span>
+      <div class="stat-card-label">Hábitos bons</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">📈</span>
+      <span class="stat-card-val" style="color:${todayXp>=0?'var(--green2)':'var(--red2)'}">${todayXp>=0?'+':''}${fmtXP(todayXp)}</span>
+      <div class="stat-card-label">XP de hoje</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">🏆</span>
+      <span class="stat-card-val" style="color:var(--yellow)">${state.history.length}</span>
+      <div class="stat-card-label">Aventuras</div>
+    </div>
+  </div>
+
+  <div class="section-head gap-top">
+    <span class="section-title">🌅 Novo Dia</span>
+    <button class="btn btn-ghost btn-sm" data-action="resetDay">↺ Reiniciar dia</button>
+  </div>
+  <p class="section-note">Reinicia hábitos e missões do tipo "Diária".</p>
+  `;
+}
+
+/* ── Missions ── */
+function tMissions(){
+  const active=state.missions.filter(m=>!m.done);
+  const done=state.missions.filter(m=>m.done);
+  return`
+  <div class="section-head">
+    <span class="section-title">⭐ Missões do Dia</span>
+    <button class="btn btn-primary btn-sm" data-action="openMissionModal">+ Nova</button>
+  </div>
+  ${active.length===0?`<div class="empty-state"><strong>⭐</strong>Nenhuma missão pendente!<br>Que tal criar uma?</div>`:''}
+  ${active.map(mCard).join('')}
+  ${done.length>0?`<div class="section-head gap-top"><span class="section-title">✅ Concluídas</span></div>${done.map(mCard).join('')}`:''}
+  `;
+}
+function mCard(m){
+  const d=getDiff(m.diff);
+  return`<div class="mission-card ${m.done?'done':''}" data-mission-toggle="${m.id}">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:${d.color};border-radius:4px 0 0 4px;opacity:${m.done?.3:.9}"></div>
+    <div class="mission-check">${m.done?'🍓':''}</div>
+    <div class="mission-info">
+      <div class="mission-title">${esc(m.title)}</div>
+      <div class="mission-meta">
+        <span class="diff-chip" style="background:${d.bg};color:${d.color};border:2px solid ${d.border}">${d.label}</span>
+        <span class="reward-chip" style="background:rgba(247,37,133,.08);color:var(--pink)">+${fmtXP(d.xp)} XP</span>
+        <span class="reward-chip" style="background:rgba(255,183,3,.1);color:var(--text)">+${d.coins}🍬</span>
+        <span class="type-chip">${esc(m.type)}</span>
+      </div>
+    </div>
+    <button class="btn-icon" data-mission-delete="${m.id}">✕</button>
+  </div>`;
+}
+
+/* ── Habits ── */
+function tHabits(){
+  return`<div class="habit-cols">
+    <div>
+      <div class="habit-col-title" style="color:var(--green)">🌸 Bons Hábitos</div>
+      ${state.habits.good.map(h=>hCard(h,'good')).join('')}
+      <button class="btn btn-green btn-sm gap-top-sm" style="width:100%;justify-content:center" data-action="openHabitModal" data-habit-type="good">+ Adicionar</button>
+    </div>
+    <div>
+      <div class="habit-col-title" style="color:var(--red2)">🙈 Maus Hábitos</div>
+      ${state.habits.bad.map(h=>hCard(h,'bad')).join('')}
+      <button class="btn btn-ghost btn-sm gap-top-sm" style="width:100%;justify-content:center;border-color:var(--red2);color:var(--red2)" data-action="openHabitModal" data-habit-type="bad">+ Adicionar</button>
+    </div>
+  </div>`;
+}
+function hCard(h,type){
+  const g=type==='good';const cls=h.checked?(g?'checked-good':'checked-bad'):'';
+  return`<div class="habit-card ${cls}" data-habit-toggle="${type}:${h.id}">
+    <div class="habit-toggle">${h.checked?(g?'✓':'✕'):''}</div>
+    <span class="habit-name">${esc(h.name)}</span>
+    <span class="habit-xp" style="color:${g?'var(--green2)':'var(--red2)'}">${g?'+':'-'}${h.xp}</span>
+    <button class="btn-icon" data-habit-delete="${type}:${h.id}">✕</button>
+  </div>`;
+}
+
+/* ── Shop ── */
+function tShop(){
+  return`
+  <div class="section-head">
+    <span class="section-title">🍬 Loja de Docinhos</span>
+    <div style="display:flex;gap:7px;align-items:center">
+      <span style="font-family:var(--font-fun);font-size:13px;color:var(--text2)">${state.player.coins.toLocaleString('pt-BR')} 🍬</span>
+      <button class="btn btn-yellow btn-sm" data-action="openShopModal">+ Adicionar</button>
+    </div>
+  </div>
+  <div class="shop-grid">
+    ${state.shop.map(item=>{
+      const cant=state.player.coins<item.cost;
+      return`<div class="shop-card ${cant?'cant-afford':''}">
+        <div class="shop-icon">${item.icon}</div>
+        <div class="shop-name">${esc(item.name)}</div>
+        <div class="shop-cat">${esc(item.cat)}</div>
+        <div class="shop-cost">${item.cost.toLocaleString('pt-BR')} 🍬</div>
+        <div style="display:flex;gap:5px;width:100%">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;font-size:9px" ${cant?'disabled':''} data-shop-buy="${item.id}">${cant?'Sem docinhos':'Resgatar 🍓'}</button>
+          <button class="btn-icon" data-shop-delete="${item.id}">✕</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+/* ── Ranks ── */
+function tRanks(){
+  const cur=getRank(state.player.xp);
+  const tiers=[...new Set(RANKS.map(r=>r.tier))];
+  let lastTier='';
+  return`
+  <div class="section-head">
+    <span class="section-title">👑 50 Ranks</span>
+    <span style="font-size:11px;color:var(--text3)">Atual: <b style="color:var(--pink)">${cur.emoji} ${cur.name}</b></span>
+  </div>
+  <div style="overflow-x:auto;border-radius:var(--radius);border:2px solid var(--border);box-shadow:0 4px 14px var(--shadow)">
+    <table class="ranks-table">
+      <thead><tr><th>Rank</th><th>Nome</th><th>XP Mínimo</th></tr></thead>
+      <tbody>
+      ${RANKS.map(r=>{
+        const isCur=r.id===cur.id;const u=state.player.xp>=r.xpMin;
+        const sep=r.tier!==lastTier?`<tr><td colspan="3" style="background:linear-gradient(135deg,${r.color}20,${r.color}08);padding:6px 12px;font-family:var(--font-fun);font-size:13px;color:${r.color};font-weight:400">${r.tier} Tier ${r.tier}</td></tr>`:'';
+        lastTier=r.tier;
+        return`${sep}<tr class="${isCur?'rank-row-current':''}">
+          <td class="rank-id-cell" style="color:${r.color}">${r.emoji} ${r.id}${isCur?' ◀':''}</td>
+          <td style="font-weight:700;opacity:${u?1:.4}">${esc(r.name)}</td>
+          <td class="rank-xp-cell">${fmtXP(r.xpMin)}</td>
+        </tr>`;
+      }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ══════════ MODALS ══════════ */
+function renderModal(){
+  const area=document.getElementById('modal-area');
+  if(!area||!state.modal){if(area)area.innerHTML='';return}
+  const{type}=state.modal;
+
+  if(type==='mission'){
+    area.innerHTML=`<div class="modal-overlay" id="mo"><div class="modal">
+      <div class="modal-title">⭐ Nova Missão</div>
+      <div class="form-group"><label class="form-label">Nome da Missão</label>
+        <input class="form-input" id="m-title" type="text" placeholder="Ex: Regar as plantas..." maxlength="100"/></div>
+      <div class="form-group"><label class="form-label">Dificuldade</label>
+        <div class="diff-picker" id="dpick">
+          ${DIFFS.map(d=>`<button class="diff-pick-btn" data-diff="${d.id}" style="color:${d.color}">${d.label}<br><span style="font-size:9px;opacity:.7">${fmtXP(d.xp)} XP</span></button>`).join('')}
+        </div><input type="hidden" id="m-diff" value="normal"/></div>
+      <div class="form-group"><label class="form-label">Tipo</label>
+        <select class="form-select" id="m-type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></div>
+      <div class="form-group"><label class="form-label">Notas (opcional)</label>
+        <textarea class="form-textarea" id="m-notes" placeholder="Detalhes..." maxlength="300"></textarea></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" style="flex:1;justify-content:center" id="mc">Cancelar</button>
+        <button class="btn btn-primary" style="flex:2;justify-content:center" id="mok">🍓 Criar Missão</button>
+      </div></div></div>`;
+    doc('mo').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+    doc('mc').addEventListener('click',closeModal);
+    doc('mok').addEventListener('click',()=>{
+      const title=doc('m-title').value.trim();if(!title)return;
+      const diff=doc('m-diff').value,type=doc('m-type').value,notes=doc('m-notes').value.trim();
+      setState({missions:[...state.missions,{id:uid(),title,diff,type,notes,done:false}],modal:null});
+      toast('Missão criada! 🍓','ok');
+    });
+    const dp=doc('dpick');
+    dp.addEventListener('click',e=>{
+      const btn=e.target.closest('[data-diff]');if(!btn)return;
+      dp.querySelectorAll('.diff-pick-btn').forEach(b=>{b.style.borderColor='var(--border)';b.style.background=''});
+      const d=getDiff(btn.dataset.diff);btn.style.borderColor=d.color;btn.style.background=d.bg;
+      doc('m-diff').value=btn.dataset.diff;
+    });
+    const nb=dp.querySelector('[data-diff="normal"]');
+    if(nb){const d=getDiff('normal');nb.style.borderColor=d.color;nb.style.background=d.bg}
+  }
+
+  else if(type==='habit'){
+    const g=state.modal.habitType==='good';
+    area.innerHTML=`<div class="modal-overlay" id="mo"><div class="modal">
+      <div class="modal-title">${g?'🌸 Bom Hábito':'🙈 Mau Hábito'}</div>
+      <div class="form-group"><label class="form-label">Nome</label>
+        <input class="form-input" id="h-name" type="text" placeholder="${g?'Ex: Regar as plantas':'Ex: Celular demais'}" maxlength="60"/></div>
+      <div class="form-group"><label class="form-label">XP ${g?'ganho':'perdido'}</label>
+        <input class="form-input" id="h-xp" type="number" placeholder="100" min="10" max="1000" value="100"/></div>
+      <div class="form-group"><label class="form-label">Categoria</label>
+        <select class="form-select" id="h-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" style="flex:1;justify-content:center" id="mc">Cancelar</button>
+        <button class="btn btn-primary" style="flex:2;justify-content:center" id="mok">🌸 Adicionar</button>
+      </div></div></div>`;
+    doc('mo').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+    doc('mc').addEventListener('click',closeModal);
+    doc('mok').addEventListener('click',()=>{
+      const name=doc('h-name').value.trim();if(!name)return;
+      const xp=Math.abs(parseInt(doc('h-xp').value)||100),cat=doc('h-cat').value,ht=state.modal.habitType;
+      const habits={...state.habits};habits[ht]=[...habits[ht],{id:uid(),name,xp,cat,checked:false}];
+      setState({habits,modal:null});toast('Hábito adicionado! 🌸','ok');
+    });
+  }
+
+  else if(type==='shop'){
+    area.innerHTML=`<div class="modal-overlay" id="mo"><div class="modal">
+      <div class="modal-title">🍬 Nova Recompensa</div>
+      <div class="form-group"><label class="form-label">Nome</label>
+        <input class="form-input" id="s-name" type="text" placeholder="Ex: Sorvete de morango" maxlength="50"/></div>
+      <div class="form-group"><label class="form-label">Emoji</label>
+        <input class="form-input" id="s-icon" type="text" placeholder="🍓" maxlength="4" value="🍓"/></div>
+      <div class="form-group"><label class="form-label">Custo (Docinhos 🍬)</label>
+        <input class="form-input" id="s-cost" type="number" placeholder="500" min="1" value="300"/></div>
+      <div class="form-group"><label class="form-label">Categoria</label>
+        <select class="form-select" id="s-cat">${SCATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" style="flex:1;justify-content:center" id="mc">Cancelar</button>
+        <button class="btn btn-yellow" style="flex:2;justify-content:center" id="mok">🍬 Adicionar</button>
+      </div></div></div>`;
+    doc('mo').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+    doc('mc').addEventListener('click',closeModal);
+    doc('mok').addEventListener('click',()=>{
+      const name=doc('s-name').value.trim();if(!name)return;
+      const icon=doc('s-icon').value.trim()||'🍓',cost=Math.abs(parseInt(doc('s-cost').value)||100),cat=doc('s-cat').value;
+      setState({shop:[...state.shop,{id:uid(),name,icon,cost,cat}],modal:null});
+      toast('Recompensa adicionada! 🍬','ok');
+    });
+  }
+
+  else if(type==='editName'){
+    area.innerHTML=`<div class="modal-overlay" id="mo"><div class="modal">
+      <div class="modal-title">✏️ Nome da Personagem</div>
+      <div class="form-group"><label class="form-label">Seu nome</label>
+        <input class="form-input" id="p-name" type="text" value="${esc(state.player.name)}" maxlength="30"/></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" style="flex:1;justify-content:center" id="mc">Cancelar</button>
+        <button class="btn btn-primary" style="flex:2;justify-content:center" id="mok">🍓 Salvar</button>
+      </div></div></div>`;
+    const inp=doc('p-name');inp.focus();inp.select();
+    doc('mo').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+    doc('mc').addEventListener('click',closeModal);
+    doc('mok').addEventListener('click',()=>{
+      const name=doc('p-name').value.trim()||'Moranguinha';
+      setState({player:{...state.player,name},modal:null});
+    });
+  }
+}
+
+function doc(id){return document.getElementById(id)}
+
+/* ══════════ EVENT DELEGATION ══════════ */
+function attachListeners(){document.addEventListener('click',handleClick,{once:true})}
+function handleClick(e){
+  document.addEventListener('click',handleClick,{once:true});
+  const t=e.target;
+  const tab=t.closest('[data-tab]');
+  if(tab&&(tab.closest('.bottom-nav')||tab.closest('.top-nav'))){location.hash=tab.dataset.tab;setState({tab:tab.dataset.tab},true);render();return}
+  const mt=t.closest('[data-mission-toggle]');
+  if(mt&&!t.closest('[data-mission-delete]')){toggleMission(mt.dataset.missionToggle);return}
+  const md=t.closest('[data-mission-delete]');if(md){e.stopPropagation();deleteMission(md.dataset.missionDelete);return}
+  const ht=t.closest('[data-habit-toggle]');
+  if(ht&&!t.closest('[data-habit-delete]')){const[ty,id]=ht.dataset.habitToggle.split(':');toggleHabit(ty,id);return}
+  const hd=t.closest('[data-habit-delete]');if(hd){e.stopPropagation();const[ty,id]=hd.dataset.habitDelete.split(':');deleteHabit(ty,id);return}
+  const sb=t.closest('[data-shop-buy]');if(sb){buyItem(sb.dataset.shopBuy);return}
+  const sd=t.closest('[data-shop-delete]');if(sd){deleteShopItem(sd.dataset.shopDelete);return}
+  const act=t.closest('[data-action]');
+  if(act){
+    const a=act.dataset.action;
+    if(a==='openMissionModal')openModal('mission');
+    else if(a==='openHabitModal')openModal('habit',{habitType:act.dataset.habitType});
+    else if(a==='openShopModal')openModal('shop');
+    else if(a==='editName')openModal('editName');
+    else if(a==='resetDay')resetDay();
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&state.modal)closeModal();
+  if(e.key==='Enter'&&state.modal){const ok=doc('mok');if(ok&&document.activeElement?.tagName!=='TEXTAREA')ok.click()}
+});
+
+render();
+startSync();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(err => console.warn('Service Worker não registrado:', err));
+  });
+}
+</script>
+</body>
+</html>
